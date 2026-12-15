@@ -28,3 +28,21 @@ All references were found with the [Valency MCP](https://docs.valency.io/) liter
 - Van Aert et al. Optimal experimental design of STEM measurement of atom column positions (2002). [PubMed 11942646](https://pubmed.ncbi.nlm.nih.gov/11942646/)
 - De Backer et al. StatSTEM. Ultramicroscopy (2016). [PubMed 27657649](https://pubmed.ncbi.nlm.nih.gov/27657649/)
 - Batatia et al. A foundation model for atomistic materials chemistry (MACE-MP-0). [arXiv:2401.00096](https://arxiv.org/abs/2401.00096)
+
+## Background-reading session (15 Dec)
+
+13 further Valency queries; full log in [`literature/valency_query_log_background.md`](literature/valency_query_log_background.md),
+BibTeX for 14 papers in [`literature/background_refs.bib`](literature/background_refs.bib).
+
+Reference values used for calibration and validation:
+
+| Quantity | Value | Source |
+| --- | --- | --- |
+| C–C stretching stiffness | ≈ 43.8 eV/Å² (k = 2Da², our derivation) | Kalosakas et al. 2013, [arXiv:1211.5095](https://arxiv.org/abs/1211.5095) |
+| Si–C bond length (DFT) | 1.762 Å | Nosraty Alamdary et al. 2017, [arXiv:1704.08019](https://arxiv.org/abs/1704.08019) |
+| Si height above lattice plane (DFT, far-field reference) | 1.676 Å | Nosraty Alamdary et al. 2017 |
+| Si–C bond length (tilted STEM / theory) | 1.68 ± 0.07 Å / 1.74 Å | Hofer et al. 2018, [arXiv:1809.08946](https://arxiv.org/abs/1809.08946) |
+| Si flip barrier | ≈ 1.1 eV | Susi et al. 2014, [arXiv:1407.4274](https://arxiv.org/abs/1407.4274) |
+
+New references: Kalosakas 2013; Nosraty Alamdary 2017; Dyck et al. 2018, [arXiv:1804.03729](https://arxiv.org/abs/1804.03729);
+Tripathi et al. 2018 preprint, [arXiv:1712.08755](https://arxiv.org/abs/1712.08755).

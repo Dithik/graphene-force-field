@@ -1,0 +1,22 @@
+# Valency query log: background reading for 2.2 (15 Dec 2026)
+
+| # | Tool | Query | Key hits | What it taught us |
+|---|------|-------|----------|-------------------|
+| 1 | get_paper_by_id (x7) | 2006.10267, 1407.4274, 1809.08946, 2002.05689, 1909.09244, 2002.12193, 2401.00096 | All 7 found | Confirmed titles, venues, DOIs, citation counts; dataset paper authors = Kalinin, Dyck, Jesse, Ziatdinov (Sci. Adv. 7, eabd5084) |
+| 2 | search_by_title (author Tripathi) | "Atom-by-atom assembly / directing Si dopants graphene electron beam" | 0 hits | Title guess wrong; switched to semantic search |
+| 3 | search_by_title (author Vlcek) | "Knowledge extraction from atomically resolved images" | PubMed 28953356 (ACS Nano 2017, 35 cit.) | Statistical-distance framework for extracting interaction parameters from images |
+| 4 | search_by_title (author den Dekker) | "precision atomic column positions electron microscopy" | 0 hits | Switched to semantic search |
+| 5 | search_by_title | "StatSTEM quantitative model-based analysis" | PubMed 27657649 (313 cit.) | Standard Gaussian-peak fitting tool reaching best attainable precision |
+| 6 | semantic_search_papers (2017-2019) | e-beam manipulation of Si dopants in graphene | 1712.08755 / PubMed 29945442 (Tripathi, Nano Lett 2018); 1708.01523, 1710.09416 (Dyck et al.) | Tripathi model includes vibrations of atoms near the dopant: spring stiffness affects beam-kick rates |
+| 7 | semantic_search_papers (2012-2014) | precision of atomic column positions, Cramer-Rao bound | PubMed 23820594 (den Dekker 2013) | Fundamental limit on position precision; motivates noise subtraction |
+| 8 | semantic_search_papers | DFT substitutional Si in graphene: Si-C bond length, out-of-plane | 1704.08019 (Nosraty-Alamdary 2017), 1711.07250 (Nieman 2017, Si-C4 non-planar +-0.2 A), 1509.00084 (Ervasti 2015), PubMed 26619146 (Chen 2016, elongated Si-C at edges) | Full text of 1704.08019: DFT Si-C 1.762 A, Si height 1.676 A above lattice plane |
+| 9 | semantic_search_papers | C-C bond-stretching force constant in graphene | 1211.5095 (Kalosakas 2013), 0905.3718 (Perebeinos & Tersoff), 1010.5594, 1902.04855 (Lebedeva 2019) | Kalosakas Morse fit: r0 1.42 A, D 5.7 eV, a 1.96 1/A -> k = 2Da^2 ~ 43.8 eV/A^2 (derived) |
+| 10 | search_by_abstract_batch (4 queries, FTS only) | Si-C bond length; substitutional Si out-of-plane; buckled sp3 height; bond-stretching eV/A^2 | Only PubMed 26619146 | Abstracts rarely state these numbers; full text needed |
+| 11 | find_similar_papers | seed 2002.05689 (Chakraborty) | 1804.03729 (Dyck 2018 single-atom force measurements), 2002.12193 (Nobakht), 1901.09322 (Ziatdinov 2019 Markov transitions of Si), 1801.05860 | Same ORNL group dominates this niche; Nobakht 2020 corrects Dyck 2018 |
+| 12 | get_citing_papers | 2002.05689, sorted by year | 5 citers (2 reviews, roadmaps); none redo the analysis | The gap (bulk Si springs with noise/height correction and validation) is open |
+| 13 | export_papers_bibtex | 14 papers | 14 entries | Saved (cleaned) as 2.2/lit/background_refs.bib |
+
+Full-text values (read from arXiv PDFs of Valency-returned papers):
+- Susi 2014: Si displacement threshold ~13.25 eV; Si flip barrier ~1.1 eV (1.08 eV SI); Si-C3 ~1.02 eV more stable than Si-C4.
+- Hofer 2018: Si-C 1.68 +- 0.07 A (experiment) vs 1.74 A (theory); tilt ~18-20 deg.
+- Chakraborty 2020: 200 frames, 100 kV, edge Si; pair potentials only; no T value, no noise correction, no Si height, no error bars, no DFT validation; PMF "gives unreasonably large forces".
