@@ -2,61 +2,88 @@
 
 MIC Hackathon 3 (15–17 Dec 2026), challenge **2.2 Graphene Force-Field Discovery**.
 
-We turn a 50-frame HAADF-STEM movie of Si-doped graphene into measured interaction laws
-(energy curves U(r) and bond stiffnesses) for the Si–C and C–C bonds, and validate them
-against independent simulations and published values.
+From a 50-frame HAADF-STEM movie of Si-doped graphene we derive an explicit Si–C bond law,
+and check every number against an independent model, a synthetic test or the literature.
 
-> Work in progress. Results below are the day-1 baseline and are not yet corrected for
-> atom-localisation noise. See `results_log.md` for the running record.
+> Work in progress (16 Dec). `results_log.md` is the running record of every step and number.
 
-## Approach
+## Main result
 
-1. **Clean and calibrate:** set the pixel size from the 1.42 Å C–C bond (gives 0.157 Å/px,
-   8.0 nm field of view), check Si labels against HAADF brightness, keep only bonds between
-   three-coordinated atoms (substitutional Si in intact lattice).
-2. **Baseline force field:** Boltzmann-invert bond-length histograms,
-   `U(r)/kT_eff = -ln[P(r)/r]`, and fit a harmonic well `U = ½ k (r − r0)²`.
-   Error bars from bootstrap over frames. Headline: the ratio k(Si–C)/k(C–C), in which the
-   unknown effective temperature cancels.
-3. **Correct and extend (in progress):** remove localisation noise, calibrate T_eff on C–C,
-   infer the Si out-of-plane height from its short projected bonds, add bond-angle terms.
-4. **Independent validation (planned):** MACE-MP-0 relaxation and MD of Si in graphene,
-   hold-out frames, abTEM image simulation.
+**Si–C bond:** U(r) = ½ k (r − r_eq)², with r_eq = 1.77 ± 0.01 Å and k = 32 ± 5 eV/Å².
 
-## Baseline results (15 Dec)
+| Quantity | This work | Independent check |
+| --- | --- | --- |
+| Projected Si–C length (top-down view) | 1.556 ± 0.007 Å (provided coordinates), 1.61 ± 0.02 Å (our fits) | MACE-MP-0: 1.591 Å |
+| Si–C / C–C length ratio (no calibration needed) | 1.091 ± 0.005 (provided), 1.144 ± 0.017 (our fits) | MACE: 1.115 |
+| Same bond with 0, 1 or 2 hole-edge neighbours | 1.557 / 1.562 / 1.541 Å (± 0.01–0.02) | Local property: same within errors |
+| First vs second half of the movie | 1.560 vs 1.552 Å | Consistent |
+| 3D Si–C length r_eq (with Si height 0.85 Å) | 1.77 Å | DFT 1.762 Å; Hofer et al. exp. 1.68 ± 0.07 Å |
+| C–C stiffness from MACE | 45.0 eV/Å² | Literature (DFT Morse): 43.8 eV/Å² |
+| Si–C stiffness from MACE (three methods) | 26–36 eV/Å² (0.59–0.81 × C–C) | Si vibration check: see `results/si_phonons.json` |
 
-| Bond | Bonds used | r0 (Å) | k / kT_eff (Å⁻²) |
-| --- | --- | --- | --- |
-| C–C | 92,272 | 1.413 ± 0.001 | 119 ± 4 |
-| Si–C | 674 | 1.57 ± 0.01 | 17 ± 3 |
+![Si–C bond and force law](figures/fig6_sic_bond.png)
 
-k(Si–C)/k(C–C) = 0.14 ± 0.02 (uncorrected).
+## How we got there
 
-![Baseline wells](figures/fig2_baseline_wells.png)
+1. **Calibrate and clean** (`src/baseline.py`). Pixel size from the C–C bond (0.157 Å/px),
+   Si labels checked against brightness, bonds between three-coordinated atoms only.
+2. **Baseline** (`src/baseline.py`). Boltzmann inversion of bond-length histograms. Gives
+   k(Si–C)/k(C–C) = 0.14, but the next step shows this cannot be trusted.
+3. **Noise budget** (`src/blur.py`, `src/positions.py`, fig3). The image noise sets a floor
+   of 0.12 Å on the C–C bond spread; the provided coordinates show only 0.088 Å, so they
+   carry a smoothing prior. Bond *fluctuations* are not usable for stiffness on these data.
+4. **Average push around Si** (`src/strain.py`, fig4). Averages beat noise: the first ring of
+   C around Si is pushed out by 0.16–0.18 Å, measured to ±0.02 Å.
+5. **Independent reference** (`src/mace_ref.py`). MACE-MP-0 relaxation of Si in a 448-atom
+   sheet: Si sits 0.85 Å above its neighbours in a local bulge; projected Si–C 1.591 Å.
+6. **Synthetic recovery test** (`src/synthetic.py`, fig5). Fake movies with a known push,
+   rendered with the measured noise, run through the pipeline. It recovered the truth,
+   quantified a 21% shrinkage of fits started from an unpushed guess, and caught a
+   shell-sorting error (now fixed by sorting on the bond graph).
+7. **Where the Si sits.** Most three-coordinated Si have a hole-edge atom as a direct
+   neighbour (only ~10% are more than 3 Å from an edge), so the strain beyond the first ring
+   is set by holes. The force law is therefore built on the local Si–C bond.
+8. **Si–C bond law** (`src/bond.py`, `src/springs.py`, `src/single_bond.py`,
+   `src/forcematch.py`, `src/si_phonons.py`). Bond length by environment and movie half;
+   stiffness from three MACE estimates; vibration check against DFT and vibrational EELS.
+
+## Limits
+
+- Stiffness comes from MACE, not from the images: these data cannot measure it (step 3).
+- The 3D bond length needs the Si height, which the top-down view cannot see (MACE value used).
+- Most Si sit at hole edges, so this is the bond law near edges as much as in perfect graphene.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
-bash data/fetch_data.sh          # downloads the two .npy files from the challenge repo
-python src/baseline.py data .    # writes results/baseline.json and figures/
+bash data/fetch_data.sh                 # downloads the two .npy files from the challenge repo
+python src/baseline.py data .           # calibration + baseline (seconds)
+python src/blur.py data .               # noise budget (~1 min)
+python src/mace_ref.py .                # MACE relaxation (~15 min on CPU)
+python src/springs.py .                 # MACE stiffness + flat spring model (~3 min)
+python src/strain.py data .             # push around Si (~20 s)
+python src/synthetic.py .               # synthetic recovery test (~15 s)
+python src/single_bond.py .             # second stiffness estimate (~1 min)
+python src/forcematch.py .              # force-matching estimate (~4 min)
+python src/bond.py data .               # Si-C bond and force law (~20 s)
+python src/si_phonons.py .              # Si vibration check (~30 min)
 ```
-
-Runs in about 5 s on a laptop CPU.
 
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `src/baseline.py` | Calibration, Si label check, bond extraction, Boltzmann inversion, harmonic fits |
-| `results/` | Machine-readable results (`baseline.json`) |
-| `figures/` | Figures used in the summary and video |
+| `src/` | All analysis scripts (one per step above) |
+| `results/` | Machine-readable results (JSON) and the relaxed MACE structure |
+| `figures/` | Figures for the summary and video |
 | `results_log.md` | Dated log of every step and number |
-| `literature.md` | References and the Valency MCP search log |
+| `literature.md`, `literature/` | References, BibTeX, and the Valency MCP search log |
 
-## Data
+## Data and literature
 
-Kalinin, Dyck, Jesse, Ziatdinov, *Science Advances* 7, eabd5084 (2021),
-[arXiv:2006.10267](https://arxiv.org/abs/2006.10267). Mirrored in the
-[challenge repository](https://github.com/KalininGroup/2026_ML_for_Microscopy).
-The data files are not committed here (52 MB); `data/fetch_data.sh` downloads them.
+Data: Kalinin, Dyck, Jesse, Ziatdinov, *Science Advances* 7, eabd5084 (2021),
+[arXiv:2006.10267](https://arxiv.org/abs/2006.10267), mirrored in the
+[challenge repository](https://github.com/KalininGroup/2026_ML_for_Microscopy). Not committed
+here (52 MB); `data/fetch_data.sh` downloads it. Literature was searched with the Valency MCP;
+every query and what it changed is in `literature/valency_query_log_background.md`.

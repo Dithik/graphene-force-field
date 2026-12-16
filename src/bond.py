@@ -10,8 +10,9 @@ a mean 2D distance, (s_Si^2 + s_C^2) / (2 r)). The calibration-free ratio to the
 also given. The 3D length follows from the projected length and the Si height above its
 neighbours (MACE: 0.85 A; geometric estimate from the DFT bond: 0.75 A).
 
-Force law: U(r) = k_SiC / 2 (r - r_SiC)^2, with r_SiC from the data and k_SiC from the
-MACE-MP-0 breathing scan (results/mace_ks.json, written by springs.py).
+Force law: U(r) = k_SiC / 2 (r - r_SiC)^2, with r_SiC from the data and k_SiC from MACE-MP-0:
+the midpoint and half-range of three estimates (breathing scan, springs.py; single-bond
+scan, single_bond.py; force matching, forcematch.py).
 
 Usage: python bond.py <data_dir> <out_dir>
 """
@@ -94,6 +95,13 @@ def main(data_dir, out_dir):
         r = {"C_C_mean_A": float(cc), "Si_C_all_A": float(allv),
              "Si_C_all_err_A": float(np.std([b[2] for b in boots])),
              "ratio_SiC_CC": float(allv / cc), "ratio_err": float(np.std([b[2] / b[0] for b in boots]))}
+        # hold-out: first and second half of the movie, analysed separately
+        half = len(frames) // 2
+        for name, idx in (("first_half", range(half)), ("second_half", range(half, len(frames)))):
+            hc, _, ha = stat(idx)
+            hb = [stat(RNG.choice(list(idx), len(idx))) for _ in range(200)]
+            r[name] = dict(Si_C_all_A=float(ha), err_A=float(np.std([b[2] for b in hb])),
+                           ratio_SiC_CC=float(ha / hc))
         for e in ENV:
             n = sum(len(per[key][i][0][e]) for i in range(len(frames)))
             r[f"env{e}"] = dict(Si_C_A=float(env[e]), err_A=float(np.nanstd([b[1][e] for b in boots])), n_bonds=n)
@@ -104,10 +112,21 @@ def main(data_dir, out_dir):
     heights = {"MACE": mace["Si_height_vs_neighbours_A"], "DFT_geometric": 0.75}
     res["Si_C_3D_A"] = {k: float(np.hypot(rp, h)) for k, h in heights.items()}
     r_eq = res["Si_C_3D_A"]["MACE"]
+    # three MACE estimates of k(Si-C): breathing scan, single-bond scan, force matching (ratio x k_CC)
+    k_est = {"breathing_scan": ks["k_SiC_MACE_3D"]}
+    sb, fm = out_dir / "results" / "mace_single_bond.json", out_dir / "results" / "forcematch.json"
+    if sb.exists():
+        k_est["single_bond_scan"] = json.loads(sb.read_text())["k_SiC_single_bond"]
+    if fm.exists():
+        k_est["force_matching_ratio_x_kCC"] = json.loads(fm.read_text())["k_ratio_SiC_CC"] * ks["k_CC_MACE"]
+    kv = np.array(list(k_est.values()))
+    k_mid, k_half = float((kv.max() + kv.min()) / 2), float((kv.max() - kv.min()) / 2)
     res["force_law"] = dict(form="U(r) = k/2 (r - r_eq)^2, F(r) = -k (r - r_eq)",
-                            k_SiC_eV_A2=ks["k_SiC_MACE_3D"], r_eq_A=r_eq, r_eq_err_A=float(rp_err * rp / r_eq),
+                            k_SiC_eV_A2=k_mid, k_SiC_range_half_eV_A2=k_half, k_SiC_estimates=k_est,
+                            r_eq_A=r_eq, r_eq_err_A=float(rp_err * rp / r_eq),
                             k_CC_MACE_eV_A2=ks["k_CC_MACE"], k_CC_literature_eV_A2=43.8,
-                            k_ratio_SiC_CC=ks["k_SiC_MACE_3D"] / ks["k_CC_MACE"])
+                            k_ratio_SiC_CC=k_mid / ks["k_CC_MACE"], k_ratio_range=[float(kv.min() / ks["k_CC_MACE"]),
+                                                                                   float(kv.max() / ks["k_CC_MACE"])])
     res["references_A"] = {"MACE_projected": mace["Si_C_projected_A"], "MACE_3D": mace["Si_C_3D_A"],
                            "DFT_Nosraty_2017": 1.762, "Hofer_2018_exp": 1.68, "Hofer_2018_theory": 1.74}
     (out_dir / "results" / "bond.json").write_text(json.dumps(res, indent=2))
@@ -124,7 +143,9 @@ def main(data_dir, out_dir):
     ax[0].legend(fontsize=8)
     r = np.linspace(1.5, 2.1, 200)
     k, req = res["force_law"]["k_SiC_eV_A2"], res["force_law"]["r_eq_A"]
-    ax[1].plot(r, 0.5 * k * (r - req) ** 2, color="#E8743B", label=f"Si–C: k={k:.1f} eV/Å², r_eq={req:.2f} Å")
+    dk = res["force_law"]["k_SiC_range_half_eV_A2"]
+    ax[1].fill_between(r, 0.5 * (k - dk) * (r - req) ** 2, 0.5 * (k + dk) * (r - req) ** 2, color="#E8743B", alpha=0.2)
+    ax[1].plot(r, 0.5 * k * (r - req) ** 2, color="#E8743B", label=f"Si–C: k={k:.0f}±{dk:.0f} eV/Å², r_eq={req:.2f} Å")
     rc = np.linspace(1.2, 1.7, 200)
     ax[1].plot(rc, 0.5 * 43.8 * (rc - 1.42) ** 2, color="0.4", label="C–C: k=43.8 eV/Å², r_eq=1.42 Å")
     for name, v, c in (("DFT", 1.762, "k"), ("Hofer exp.", 1.68, "#8E5BB5")):
