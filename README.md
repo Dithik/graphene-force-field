@@ -64,7 +64,9 @@ and check every number against an independent model, a synthetic test or the lit
    multislice simulation of the MACE structure predicts the measured Si peak width within 1%
    and shows Gaussian fits read the Si–C bond only ~0.01 Å short, so our fast renderer is good
    enough to train on.
-13. **Videos** (`src/videos.py`, `videos/`): tracked movie, aligned Si average, 3D bulge, Si vibration.
+13. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
+   3D bulge, Si vibration, and the force law as two 3D energy wells (fig12: Si sits in a well about
+   half as steep as C).
 
 ## Limits
 
@@ -95,6 +97,7 @@ python src/learned_bond.py data .       # CNN length reader (~30 min on 4 CPU co
 python src/learned_bond_checks.py data . # prior shift + 5-seed ensemble (~2 h)
 python src/si_vae.py data .             # VAE map + label audit (~3 min)
 python src/abtem_check.py .             # abTEM multislice check (~3 min; pip install abtem)
+python src/energy_wells.py .            # 3D energy-well figure + video (~1 min)
 python src/videos.py data .             # the four MP4s (needs ffmpeg)
 ```
 
