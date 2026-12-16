@@ -19,7 +19,6 @@ and check every number against an independent model, a synthetic test or the lit
 | First vs second half of the movie | 1.560 vs 1.552 Å | Consistent |
 | 3D Si–C length r_eq (with Si height 0.85 Å) | 1.77 Å | DFT 1.762 Å; Hofer et al. exp. 1.68 ± 0.07 Å |
 | C–C stiffness from MACE | 45.0 eV/Å² | Literature (DFT Morse): 43.8 eV/Å² |
-| Projected Si–C read by a CNN from raw pixels (trained on synthetic images) | 1.607 ± 0.004 Å (± 0.03 Å from the training range) | Matches our fits; MACE 1.591 Å |
 | Bulk SiC / diamond bond-stretch stiffness from MACE | 18.4 / 30.8 eV/Å² | Experiment (elastic constants): 17.9 / 29.5 eV/Å² (+3% / +4%) |
 | Si–C stiffness from MACE (three methods) | 26–36 eV/Å² (0.59–0.81 × C–C) | Si vibration, calibrated on C: 52 meV vs 55 meV from DFT + vibrational EELS (within ~10%) |
 
@@ -52,8 +51,9 @@ and check every number against an independent model, a synthetic test or the lit
 9. **Learned length reader** (`src/learned_bond.py`, `src/learned_bond_checks.py`, fig8, fig9).
    A small CNN trained on 40,000 synthetic patches (known bond length, measured noise and
    blur, holes) reads the projected Si–C length directly from the raw images: 1.607 Å.
-   A prior-shift test shows it leans towards the middle of its training range, so it counts
-   as a third estimate with a ±0.03 Å systematic.
+   A prior-shift test shows this is not a measurement: moving the training range by ±0.05 Å
+   moves the real-data answer by ±0.04 Å (1.569 / 1.607 / 1.654 Å). On real images the network
+   mostly returns its prior, a synthetic-to-real gap. Reported as a negative result.
 10. **External checks on bulk crystals** (`src/bulk_check.py`). MACE reproduces measured
    bond-stretch stiffness of 3C-SiC and diamond within 3–4%, but its shear constants are too soft.
 11. **Unsupervised map and label audit** (`src/si_vae.py`, fig10). A VAE on all Si patches finds
@@ -68,7 +68,7 @@ and check every number against an independent model, a synthetic test or the lit
 - The 3D bond length needs the Si height, which the top-down view cannot see (MACE value used).
 - Most Si sit at hole edges, so this is the bond law near edges as much as in perfect graphene.
 - The provided labels miss some atoms at hole edges (step 11), so edge counts are uncertain; the bond law uses only Si with three labelled C neighbours.
-- The CNN length depends on its training range by about ±0.03 Å.
+- The CNN does not transfer from synthetic to real images (step 9), so it adds no independent length.
 - MACE's absolute vibration energies are ~30% low in our small-cluster calculation (for C as well as Si); the Si check is therefore made relative to C.
 
 ## Run it
