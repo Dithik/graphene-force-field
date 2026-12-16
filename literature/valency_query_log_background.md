@@ -26,3 +26,4 @@ Full-text values (read from arXiv PDFs of Valency-returned papers):
 
 Figure observation (Chakraborty 2020 Fig. 3, read from the arXiv source): their C-C and C-Si potential wells sit near 3.5 A on their axis and are a few meV deep, vs real C-C 1.42 A and ~5.7 eV (Kalosakas Morse D). Useful contrast for the write-up.
 Paper figures for the reading notes downloaded from arXiv e-print sources into 2.2/lit/figures/ (arxiv.org allowed in the environment on 16 Dec).
+| 15 | semantic_search_papers | Si-C bond stretching force constant and bond length in SiC, valence force field / Tersoff parameters | 1301.2142 (Pastewka 2013 screened bond-order Si-C), PubMed 21386297 (Lucas 2010 EDIP SiC), 1908.11245 (Tanner 2019 VFF; no SiC entry in its tables) | No directly usable Si-C stretch constant in abstracts; Si-C stiffness taken from MACE instead |
