@@ -19,7 +19,7 @@ and check every number against an independent model, a synthetic test or the lit
 | First vs second half of the movie | 1.560 vs 1.552 Å | Consistent |
 | 3D Si–C length r_eq (with Si height 0.85 Å) | 1.77 Å | DFT 1.762 Å; Hofer et al. exp. 1.68 ± 0.07 Å |
 | C–C stiffness from MACE | 45.0 eV/Å² | Literature (DFT Morse): 43.8 eV/Å² |
-| Si–C stiffness from MACE (three methods) | 26–36 eV/Å² (0.59–0.81 × C–C) | Si vibration check: see `results/si_phonons.json` |
+| Si–C stiffness from MACE (three methods) | 26–36 eV/Å² (0.59–0.81 × C–C) | Si vibration, calibrated on C: 52 meV vs 55 meV from DFT + vibrational EELS (within ~10%) |
 
 ![Si–C bond and force law](figures/fig6_sic_bond.png)
 
@@ -52,6 +52,7 @@ and check every number against an independent model, a synthetic test or the lit
 - Stiffness comes from MACE, not from the images: these data cannot measure it (step 3).
 - The 3D bond length needs the Si height, which the top-down view cannot see (MACE value used).
 - Most Si sit at hole edges, so this is the bond law near edges as much as in perfect graphene.
+- MACE's absolute vibration energies are ~30% low in our small-cluster calculation (for C as well as Si); the Si check is therefore made relative to C.
 
 ## Run it
 
