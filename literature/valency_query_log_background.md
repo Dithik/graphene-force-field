@@ -20,3 +20,9 @@ Full-text values (read from arXiv PDFs of Valency-returned papers):
 - Susi 2014: Si displacement threshold ~13.25 eV; Si flip barrier ~1.1 eV (1.08 eV SI); Si-C3 ~1.02 eV more stable than Si-C4.
 - Hofer 2018: Si-C 1.68 +- 0.07 A (experiment) vs 1.74 A (theory); tilt ~18-20 deg.
 - Chakraborty 2020: 200 frames, 100 kV, edge Si; pair potentials only; no T value, no noise correction, no Si height, no error bars, no DFT validation; PMF "gives unreasonably large forces".
+
+## 16 Dec additions
+| 14 | semantic_search_papers | electron-beam hole growth in graphene: knock-on sputtering of edge C and chemical etching | PubMed 22188561 (Kotakoski 2012, edges less stable; <~50 keV to limit knock-on), 1203.2372 (Meyer 2012, knock-on cross sections, 522 cit.), 2012.03703 (Leuthner 2020, pores grow up to 100x faster at 1e-6 mbar than UHV), 1205.0838 (Ramasse 2012, holes start at Si impurities with oxygen/SiOx) | Explains why holes grow in our movie and why many Si sit at hole edges |
+
+Figure observation (Chakraborty 2020 Fig. 3, read from the arXiv source): their C-C and C-Si potential wells sit near 3.5 A on their axis and are a few meV deep, vs real C-C 1.42 A and ~5.7 eV (Kalosakas Morse D). Useful contrast for the write-up.
+Paper figures for the reading notes downloaded from arXiv e-print sources into 2.2/lit/figures/ (arxiv.org allowed in the environment on 16 Dec).
