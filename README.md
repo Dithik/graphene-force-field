@@ -13,7 +13,7 @@ and check every number against an independent model, a synthetic test or the lit
 
 | Quantity | This work | Independent check |
 | --- | --- | --- |
-| Projected Si–C length (top-down view) | 1.556 ± 0.007 Å (provided coordinates), 1.61 ± 0.02 Å (our fits) | MACE-MP-0: 1.591 Å |
+| Projected Si–C length (top-down view) | 1.556 ± 0.007 Å (provided coordinates), 1.61 ± 0.02 Å (our fits), 1.572 ± 0.026 Å (pixel-level fit) | MACE-MP-0: 1.591 Å |
 | Si–C / C–C length ratio (no calibration needed) | 1.091 ± 0.005 (provided), 1.144 ± 0.017 (our fits) | MACE: 1.115 |
 | Same bond with 0, 1 or 2 hole-edge neighbours | 1.557 / 1.562 / 1.541 Å (± 0.01–0.02) | Local property: same within errors |
 | First vs second half of the movie | 1.560 vs 1.552 Å | Consistent |
@@ -64,7 +64,11 @@ and check every number against an independent model, a synthetic test or the lit
    multislice simulation of the MACE structure predicts the measured Si peak width within 1%
    and shows Gaussian fits read the Si–C bond only ~0.01 Å short, so our fast renderer is good
    enough to train on.
-13. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
+13. **Learning the bond from the pixels** (`src/image_fit.py`, `src/loss_landscape.py`, fig14, fig15).
+   One differentiable image model (torch, Poisson likelihood) fitted to all 275 Si patches at once
+   by gradient descent. Projected Si–C 1.572 ± 0.026 Å (frame bootstrap); on abTEM test images with
+   a known answer it recovers 1.591 Å to +0.006 Å. Video: the optimiser rolling into the valley.
+14. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
    3D bulge, Si vibration, and the force law as two 3D energy wells (fig12: Si sits in a well about
    half as steep as C).
 
@@ -98,6 +102,11 @@ python src/learned_bond_checks.py data . # prior shift + 5-seed ensemble (~2 h)
 python src/si_vae.py data .             # VAE map + label audit (~3 min)
 python src/abtem_check.py .             # abTEM multislice check (~3 min; pip install abtem)
 python src/energy_wells.py .            # 3D energy-well figure + video (~1 min)
+python src/image_fit.py data .          # pixel-level fit (~3 min)
+python src/image_fit.py data . --validate   # same fit on abTEM test images (~3 min)
+python src/image_fit.py data . --bootstrap  # frame bootstrap (~8 min)
+python src/image_fit_figure.py data .   # fig14
+python src/loss_landscape.py data .     # fig15 + loss_landscape.mp4 (~4 min)
 python src/videos.py data .             # the four MP4s (needs ffmpeg)
 ```
 
