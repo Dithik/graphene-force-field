@@ -1,11 +1,22 @@
-# Graphene force-field discovery from STEM movies
+# Pixels to Potentials
 
-MIC Hackathon 3 (15–17 Dec 2026), challenge **2.2 Graphene Force-Field Discovery**.
+**Measuring a dopant's force law from a noisy electron-microscope movie.**
+Dithik Ilapperuma and Jonghun Lee (The University of Manchester, Henry Royce Institute).
+ML for Microscopy Hackathon 3 (15–17 Dec 2026), challenge **2.2 Graphene Force-Field Discovery**.
 
-From a 50-frame HAADF-STEM movie of Si-doped graphene we derive an explicit Si–C bond law,
-and check every number against an independent model, a synthetic test or the literature.
+## In 30 seconds
 
-> Work in progress (16 Dec). `results_log.md` is the running record of every step and number.
+- **Problem.** Force laws for dopant atoms in 2D materials are only ever *calculated* (DFT, ML potentials). A STEM movie shows every atom in every frame, so can we *measure* one?
+- **Why it's hard.** The textbook route (Boltzmann inversion of bond-length histograms) gives the same "spring" on a twin movie where every atom is frozen: it measures image noise and is **18–80× too soft** (fig21).
+- **What we did.** Measured the average Si–C bond four independent ways (incl. our own U-Net atom finder and a differentiable pixel-level image fit), removed each method's bias with a full-movie **digital twin**, and added height and stiffness from MACE-MP-0, checked against experiment.
+- **Result.** **U(r) = ½ k (r − r_eq)², r_eq = 1.80 ± 0.03 Å, k = 32 ± 5 eV/Å²**: bond length within 2% of DFT, stiffness model within 3–5% of experiment.
+- **Why it matters.** An experimental benchmark for ML potentials, a measured bond for beam-manipulation models, and a recipe that works for any dopant in any 2D material.
+
+![Pipeline](figures/fig18_pipeline_v2.png)
+
+![Why not Boltzmann inversion](figures/fig21_boltzmann_vs_ours.png)
+
+**Links:** report (Google Doc, 2 pages + supplementary): https://docs.google.com/document/d/1_P9UvqAtBHpgIfIMpoBCAEAaMLhz5MdLO4BwGJIGINw · interactive 3D page: `page/index.html` · videos: `videos/` · full step-by-step log: `results_log.md`.
 
 ## Main result
 
@@ -22,7 +33,7 @@ r_eq combines four independent, bias-corrected measurements of the projected bon
 | 3D Si–C length r_eq (with Si height 0.85 Å) | 1.80 ± 0.03 Å | DFT 1.762 Å; Hofer et al. exp. 1.68 ± 0.07 Å |
 | C–C stiffness from MACE | 45.0 eV/Å² | Literature (DFT Morse): 43.8 eV/Å² |
 | Bulk SiC / diamond bond-stretch stiffness from MACE | 18.4 / 30.8 eV/Å² | Experiment (elastic constants): 17.9 / 29.5 eV/Å² (+3% / +4%) |
-| Si–C stiffness from MACE (three methods) | 26–36 eV/Å² (0.59–0.81 × C–C) | Si vibration, calibrated on C: 52 meV vs 55 meV from DFT + vibrational EELS (within ~10%) |
+| Si–C stiffness from MACE (three methods) | 26–36 eV/Å² (0.59–0.81 × C–C) | Si vibration, calibrated on C: 52 meV vs 55 meV from DFT + vibrational EELS (−5%) |
 
 ![Every estimate and check on one page](figures/fig17_evidence.png)
 
