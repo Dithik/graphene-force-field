@@ -1,7 +1,7 @@
 # Pixels to Potentials
 
 **Measuring a dopant's force law from a noisy electron-microscope movie.**
-Dithik Ilapperuma and Jonghun Lee (The University of Manchester, Henry Royce Institute).
+**Team HRD:** Dithik Ilapperuma, Jonghun Lee and Alexander Bluff (The University of Manchester, Henry Royce Institute). Supervised by Dr Alex Eggeman.
 ML for Microscopy Hackathon 3 (15–17 Dec 2026), challenge **2.2 Graphene Force-Field Discovery**.
 
 ## In 30 seconds

@@ -6,7 +6,7 @@ C:  three C-C bonds, k = 45 eV/A^2 (MACE; literature 43.8), length 1.42 A, flat.
 Si: three Si-C bonds, k = 32 eV/A^2, r_eq = 1.80 A (this work), Si 0.85 A above
     its neighbours (MACE), so the in-plane projection of each bond is 1.56 A.
 
-Writes figures/fig12_energy_wells.png and videos/energy_wells.mp4.
+Writes figures/fig12_energy_wells.png and videos/energy_wells.mp4 (one full turn in 12 s, loops seamlessly).
 Usage: python src/energy_wells.py <out_dir>
 """
 import json
@@ -84,7 +84,7 @@ def main(out_dir):
     frame(out_dir / "figures" / "fig12_energy_wells.png", wells, -60)
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        for n, az in enumerate(np.linspace(-60, 300, 90, endpoint=False)):
+        for n, az in enumerate(np.linspace(-60, 300, 288, endpoint=False)):
             frame(td / f"f{n:04d}.png", wells, az)
         (out_dir / "videos").mkdir(exist_ok=True)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "24", "-i", str(td / "f%04d.png"),
