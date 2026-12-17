@@ -79,8 +79,9 @@ and check every number against an independent model, a synthetic test or the lit
    adds ~300 atoms per frame that the labels lack, mostly along contamination edges; we cannot tell
    real edge atoms from contamination grains there, so they are not used. Retraining with
    amorphous-carbon contamination (v2) barely changed this.
-16. **Evidence summary** (`src/evidence.py`, fig17, fig18): every estimate and check on one page.
-17. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
+16. **Rotatable 3D page** (`page/index.html`, fig20): the MACE Si site in 3D with a slider that stretches the Si–C bond along the force law, and a top-down "microscope view" that shows why the projection hides the height.
+17. **Evidence summary** (`src/evidence.py`, fig17, fig18): every estimate and check on one page.
+18. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
    3D bulge, Si vibration, and the force law as two 3D energy wells (fig12: Si sits in a well about
    half as steep as C).
 
