@@ -156,6 +156,15 @@ python src/videos.py data .             # the four MP4s (needs ffmpeg)
 | `results_log.md` | Dated log of every step and number |
 | `literature.md`, `literature/` | References, BibTeX, and the Valency MCP search log |
 
+## Literature with Valency MCP Bond
+
+All literature work used Valency's MCP server (MCP Bond) from Claude: 22 logged query rounds (semantic search, title search, similar papers, citing papers, BibTeX export, ID look-ups), listed with what each changed in `literature/valency_query_log_background.md`. It shaped the project at four points:
+
+- **Gap:** the closest prior work (Chakraborty et al. 2020, arXiv 2002.05689) has 5 citers and none redo it, so a noise-aware, validated Si–C law is open.
+- **Reference values:** DFT Si–C 1.762 Å (Nosraty-Alamdary 2017), experiment 1.68 ± 0.07 Å (Hofer 2018), C–C stiffness 43.8 eV/Å² (Kalosakas 2013).
+- **Checks:** Si vibration 55 meV from DFT + vibrational EELS (Bao 2023) and the known softening of universal ML potentials (Deng 2024).
+- **Final report:** every reference was re-checked through Valency on 17 Dec.
+
 ## Data and literature
 
 Data: Kalinin, Dyck, Jesse, Ziatdinov, *Science Advances* 7, eabd5084 (2021),
