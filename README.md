@@ -83,9 +83,15 @@ r_eq combines four independent, bias-corrected measurements of the projected bon
    adds ~300 atoms per frame that the labels lack, mostly along contamination edges; we cannot tell
    real edge atoms from contamination grains there, so they are not used. Retraining with
    amorphous-carbon contamination (v2) barely changed this.
-16. **Rotatable 3D page** (`page/index.html`, fig20): the MACE Si site in 3D with a slider that stretches the Si–C bond along the force law, and a top-down "microscope view" that shows why the projection hides the height.
-17. **Evidence summary** (`src/evidence.py`, fig17, fig18): every estimate and check on one page.
-18. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
+16. **Why not the textbook method?** (`src/boltzmann_compare.py`, fig21). Boltzmann inversion turns a
+   bond-length histogram into an energy curve. Run on a digital-twin movie where every atom is frozen
+   (only image noise), it gives the same C–C "spring" as the real movie (κ 99 vs 97 Å⁻²), and on the real
+   movie its stiffness is 18× (C–C) and 80× (Si–C) softer than the true bonds at 300 K. It measures
+   noise, not physics, which is why we built the method above.
+17. **Pipeline diagram** (`src/pipeline_figure.py`, fig18 v2) and a **3D page demo recording** (`videos/3d_page_demo.mp4`).
+18. **Rotatable 3D page** (`page/index.html`, fig20): the MACE Si site in 3D with a slider that stretches the Si–C bond along the force law, and a top-down "microscope view" that shows why the projection hides the height.
+19. **Evidence summary** (`src/evidence.py`, fig17, fig18): every estimate and check on one page.
+20. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
    3D bulge, Si vibration, and the force law as two 3D energy wells (fig12: Si sits in a well about
    half as steep as C).
 
@@ -134,6 +140,8 @@ python src/atom_finder.py data .        # U-Net atom finder v1 (~7 min)
 python src/atom_finder.py data . --amorphous   # v2 with amorphous contamination (~6 min)
 python src/atom_finder_eval.py data twin_data .  # twin bias, real Si-C, fig19 (~4 min)
 python src/evidence.py .                # fig17 evidence summary + fig18 pipeline
+python src/boltzmann_compare.py data twin_data .   # fig21 Boltzmann inversion vs frozen twin (~4 min)
+python src/pipeline_figure.py data .    # fig18_pipeline_v2
 python src/videos.py data .             # the four MP4s (needs ffmpeg)
 ```
 
