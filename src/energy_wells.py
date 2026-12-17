@@ -3,7 +3,7 @@ a substitutional Si atom, when the atom is moved sideways with its three
 neighbours held fixed.
 
 C:  three C-C bonds, k = 45 eV/A^2 (MACE; literature 43.8), length 1.42 A, flat.
-Si: three Si-C bonds, k = 32 eV/A^2, r_eq = 1.77 A (this work), Si 0.85 A above
+Si: three Si-C bonds, k = 32 eV/A^2, r_eq = 1.80 A (this work), Si 0.85 A above
     its neighbours (MACE), so the in-plane projection of each bond is 1.56 A.
 
 Writes figures/fig12_energy_wells.png and videos/energy_wells.mp4.
@@ -22,7 +22,7 @@ import numpy as np
 from matplotlib.colors import LightSource
 
 K_CC, R_CC = 45.0, 1.42
-K_SIC, R_SIC, H_SI = 32.0, 1.77, 0.85
+K_SIC, R_SIC, H_SI = 32.0, 1.80, 0.85
 EMAX = 6.0                      # eV, top of the z axis
 L = 0.42                        # A, largest sideways displacement shown
 

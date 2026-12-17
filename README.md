@@ -9,18 +9,22 @@ and check every number against an independent model, a synthetic test or the lit
 
 ## Main result
 
-**Si–C bond:** U(r) = ½ k (r − r_eq)², with r_eq = 1.77 ± 0.01 Å and k = 32 ± 5 eV/Å².
+**Si–C bond:** U(r) = ½ k (r − r_eq)², with r_eq = 1.80 ± 0.03 Å and k = 32 ± 5 eV/Å².
+
+r_eq combines four independent, bias-corrected measurements of the projected bond (provided coordinates, our per-atom fits, our pixel-level fit, our U-Net atom finder: 1.587 ± 0.036 Å) with the Si height from MACE (0.85 Å). The error bar is the spread between methods. (Earlier versions quoted 1.77 ± 0.01 Å from the provided coordinates alone.)
 
 | Quantity | This work | Independent check |
 | --- | --- | --- |
-| Projected Si–C length (top-down view) | 1.556 ± 0.007 Å (provided coordinates), 1.61 ± 0.02 Å (our fits), 1.572 ± 0.026 Å (pixel-level fit) | MACE-MP-0: 1.591 Å |
+| Projected Si–C length (top-down view), twin-bias-corrected | 1.556 ± 0.007 Å (provided coordinates), 1.632 ± 0.024 Å (our per-atom fits), 1.559 ± 0.026 Å (pixel-level fit), 1.598 ± 0.012 Å (U-Net atom finder); consensus 1.587 ± 0.036 Å | MACE-MP-0: 1.591 Å |
 | Si–C / C–C length ratio (no calibration needed) | 1.091 ± 0.005 (provided), 1.144 ± 0.017 (our fits) | MACE: 1.115 |
 | Same bond with 0, 1 or 2 hole-edge neighbours | 1.557 / 1.562 / 1.541 Å (± 0.01–0.02) | Local property: same within errors |
 | First vs second half of the movie | 1.560 vs 1.552 Å | Consistent |
-| 3D Si–C length r_eq (with Si height 0.85 Å) | 1.77 Å | DFT 1.762 Å; Hofer et al. exp. 1.68 ± 0.07 Å |
+| 3D Si–C length r_eq (with Si height 0.85 Å) | 1.80 ± 0.03 Å | DFT 1.762 Å; Hofer et al. exp. 1.68 ± 0.07 Å |
 | C–C stiffness from MACE | 45.0 eV/Å² | Literature (DFT Morse): 43.8 eV/Å² |
 | Bulk SiC / diamond bond-stretch stiffness from MACE | 18.4 / 30.8 eV/Å² | Experiment (elastic constants): 17.9 / 29.5 eV/Å² (+3% / +4%) |
 | Si–C stiffness from MACE (three methods) | 26–36 eV/Å² (0.59–0.81 × C–C) | Si vibration, calibrated on C: 52 meV vs 55 meV from DFT + vibrational EELS (within ~10%) |
+
+![Every estimate and check on one page](figures/fig17_evidence.png)
 
 ![Si–C bond and force law](figures/fig6_sic_bond.png)
 

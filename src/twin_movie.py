@@ -3,7 +3,8 @@
 For every real frame:
   - atom layout from the provided labels (where atoms and holes are),
   - the three C neighbours of each lattice Si moved radially so the projected
-    Si-C length equals our law's prediction (r_eq 1.77 A, Si 0.85 A above its
+    Si-C length equals our law's prediction (r_eq 1.77 A, the pre-17-Dec headline; the bias
+    test does not depend on the exact value; Si 0.85 A above its
     neighbours -> 1.553 A),
   - atoms drawn with the measured single-atom brightness and width
     (validated against abTEM, src/abtem_check.py),
