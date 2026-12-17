@@ -16,7 +16,7 @@ ML for Microscopy Hackathon 3 (15–17 Dec 2026), challenge **2.2 Graphene Force
 
 ![Why not Boltzmann inversion](figures/fig21_boltzmann_vs_ours.png)
 
-**Links:** report (Google Doc, 2 pages + supplementary): https://docs.google.com/document/d/1_P9UvqAtBHpgIfIMpoBCAEAaMLhz5MdLO4BwGJIGINw · interactive 3D page: `page/index.html` · videos: `videos/` · full step-by-step log: `results_log.md`.
+**Links:** [2-page report (Google Doc)](https://docs.google.com/document/d/1_P9UvqAtBHpgIfIMpoBCAEAaMLhz5MdLO4BwGJIGINw) · [supplementary information (S0–S8, figures)](SUPPLEMENTARY.md) · [Valency MCP Bond search log](literature/valency_query_log_background.md) · [step-by-step log](results_log.md) · interactive 3D page: `page/index.html` · videos: [`videos/`](videos/).
 
 ## Main result
 
@@ -164,12 +164,13 @@ python src/videos.py data .             # the four MP4s (needs ffmpeg)
 | `results/` | Machine-readable results (JSON) and the relaxed MACE structure |
 | `figures/` | Figures for the summary and video |
 | `videos/` | MP4 clips for the video |
+| `SUPPLEMENTARY.md` | Supplementary information for the 2-page report (S0–S8, figures) |
 | `results_log.md` | Dated log of every step and number |
 | `literature.md`, `literature/` | References, BibTeX, and the Valency MCP search log |
 
 ## Literature with Valency MCP Bond
 
-All literature work used Valency's MCP server (MCP Bond) from Claude: 22 logged query rounds (semantic search, title search, similar papers, citing papers, BibTeX export, ID look-ups), listed with what each changed in `literature/valency_query_log_background.md`. It shaped the project at four points:
+All literature work used Valency's MCP server (MCP Bond) from Claude: 22 logged query rounds (semantic search, title search, similar papers, citing papers, BibTeX export, ID look-ups), listed with what each changed in [`literature/valency_query_log_background.md`](literature/valency_query_log_background.md) (summary table: [SUPPLEMENTARY.md, S7](SUPPLEMENTARY.md#s7-literature-with-valency-mcp-bond)). It shaped the project at four points:
 
 - **Gap:** the closest prior work (Chakraborty et al. 2020, arXiv 2002.05689) has 5 citers and none redo it, so a noise-aware, validated Si–C law is open.
 - **Reference values:** DFT Si–C 1.762 Å (Nosraty-Alamdary 2017), experiment 1.68 ± 0.07 Å (Hofer 2018), C–C stiffness 43.8 eV/Å² (Kalosakas 2013).
