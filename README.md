@@ -68,7 +68,11 @@ and check every number against an independent model, a synthetic test or the lit
    One differentiable image model (torch, Poisson likelihood) fitted to all 275 Si patches at once
    by gradient descent. Projected Si–C 1.572 ± 0.026 Å (frame bootstrap); on abTEM test images with
    a known answer it recovers 1.591 Å to +0.006 Å. Video: the optimiser rolling into the valley.
-14. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
+14. **Digital twin** (`src/twin_movie.py`, `src/twin_check.py`, fig16). The whole movie redrawn from our
+   law (holes and contamination copied from the real frames) and run through the same pipeline.
+   It measures each method's bias in a realistic setting (Gaussian fits −0.023 Å, pixel fit
+   +0.012 Å) and shows real Si–C bonds scatter twice as much as image noise alone explains.
+15. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
    3D bulge, Si vibration, and the force law as two 3D energy wells (fig12: Si sits in a well about
    half as steep as C).
 
@@ -107,6 +111,10 @@ python src/image_fit.py data . --validate   # same fit on abTEM test images (~3 
 python src/image_fit.py data . --bootstrap  # frame bootstrap (~8 min)
 python src/image_fit_figure.py data .   # fig14
 python src/loss_landscape.py data .     # fig15 + loss_landscape.mp4 (~4 min)
+python src/twin_movie.py data . twin_data   # digital twin movie + twin_side_by_side.mp4 (~1 min)
+# run bond.py and image_fit.py on twin_data with a scratch out dir (needs copies of results/baseline.json,
+# blur.json, mace_*.json in <scratch>/results), then copy their bond.json and image_fit.json into results/twin/
+python src/twin_check.py data twin_data results/twin .   # fig16
 python src/videos.py data .             # the four MP4s (needs ffmpeg)
 ```
 
