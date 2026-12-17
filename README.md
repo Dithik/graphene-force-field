@@ -16,7 +16,7 @@ ML for Microscopy Hackathon 3 (15–17 Dec 2026), challenge **2.2 Graphene Force
 
 ![Why not Boltzmann inversion](figures/fig21_boltzmann_vs_ours.png)
 
-**Links:** [2-page report (Google Doc)](https://docs.google.com/document/d/1_P9UvqAtBHpgIfIMpoBCAEAaMLhz5MdLO4BwGJIGINw) · [supplementary information (S0–S8, figures)](SUPPLEMENTARY.md) · [Valency MCP Bond search log](literature/valency_query_log_background.md) · [step-by-step log](results_log.md) · interactive 3D page: `page/index.html` · videos: [`videos/`](videos/).
+**Links:** [presentation video](https://drive.google.com/file/d/1LYMBVr69crlyw9hZVexWYfSQFlMgKr0I/view?usp=sharing) · [2-page report (Google Doc)](https://docs.google.com/document/d/1_P9UvqAtBHpgIfIMpoBCAEAaMLhz5MdLO4BwGJIGINw) · [supplementary information (S0–S8, figures)](SUPPLEMENTARY.md) · [Valency MCP Bond search log](literature/valency_query_log_background.md) · [step-by-step log](results_log.md) · interactive 3D page: `page/index.html` · videos: [`videos/`](videos/).
 
 ## Main result
 
