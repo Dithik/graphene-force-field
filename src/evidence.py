@@ -28,20 +28,22 @@ def to3d(L, e=0.0):
 def forest(out):
     tw = load(out, "twin_check.json"); bond = load(out, "bond.json"); mace = load(out, "mace_si_graphene.json")
     bulk = load(out, "bulk_check.json"); ph = load(out, "si_phonons.json"); ks = load(out, "mace_ks.json")
-    val = load(out, "image_fit_validation.json")
+    val = load(out, "image_fit_validation.json"); af = load(out, "atom_finder_eval_v2.json")["real"]
     prov = (bond["P"]["Si_C_all_A"], bond["P"]["Si_C_all_err_A"])
     gaus = (tw["gaussian_fits"]["real_corrected_A"], tw["gaussian_fits"]["real_err_A"])
     pix = (tw["pixel_fit"]["real_corrected_A"], tw["pixel_fit"]["real_err_A"])
-    meas = np.array([prov[0], gaus[0], pix[0]])
+    unet = (af["sic_corrected"], af["sic_corrected_err"])
+    meas = np.array([prov[0], gaus[0], pix[0], unet[0]])
     cons = (float(meas.mean()), float(meas.std(ddof=1)))
     mace_proj = 1.591
     rows_a = [("provided coordinates (labelling network)", *prov, GREY),
               ("our per-atom fits, twin-corrected", *gaus, BLUE),
               ("our pixel-level fit (ML), twin-corrected", *pix, BLUE),
+              ("our U-Net atom finder (ML), twin-corrected", *unet, BLUE),
               ("pixel fit on abTEM test images (truth 1.591)", val["fit_L1_A"], val["fit_L1_err_A"], GREEN),
               ("MACE-MP-0 simulation", mace_proj, 0, GREEN)]
     r_cons, e_cons = to3d(*cons)
-    rows_b = [("this work (consensus of 3 measurements)", r_cons, e_cons, ORANGE),
+    rows_b = [("this work (consensus of 4 measurements)", r_cons, e_cons, ORANGE),
               ("MACE-MP-0", 1.804, 0, GREEN),
               ("DFT (Nosraty-Alamdary 2017)", 1.762, 0, GREEN),
               ("Hofer 2018 theory", 1.74, 0, GREEN),

@@ -72,7 +72,15 @@ and check every number against an independent model, a synthetic test or the lit
    law (holes and contamination copied from the real frames) and run through the same pipeline.
    It measures each method's bias in a realistic setting (Gaussian fits −0.023 Å, pixel fit
    +0.012 Å) and shows real Si–C bonds scatter twice as much as image noise alone explains.
-15. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
+15. **Our own atom finder** (`src/atom_finder.py`, `src/atom_finder_eval.py`, fig19). A small U-Net
+   trained only on synthetic frames finds 97% of the labelled atoms and labels Si correctly 99% of
+   the time on test images. Its own coordinates give the projected Si–C as 1.598 ± 0.012 Å after
+   the twin bias (−0.013 Å) is removed: a fourth independent value, close to MACE (1.591 Å). It also
+   adds ~300 atoms per frame that the labels lack, mostly along contamination edges; we cannot tell
+   real edge atoms from contamination grains there, so they are not used. Retraining with
+   amorphous-carbon contamination (v2) barely changed this.
+16. **Evidence summary** (`src/evidence.py`, fig17, fig18): every estimate and check on one page.
+17. **Videos** (`src/videos.py`, `src/energy_wells.py`, `videos/`): tracked movie, aligned Si average,
    3D bulge, Si vibration, and the force law as two 3D energy wells (fig12: Si sits in a well about
    half as steep as C).
 
@@ -82,6 +90,8 @@ and check every number against an independent model, a synthetic test or the lit
 - The 3D bond length needs the Si height, which the top-down view cannot see (MACE value used).
 - Most Si sit at hole edges, so this is the bond law near edges as much as in perfect graphene.
 - The provided labels miss some atoms at hole edges (step 11), so edge counts are uncertain; the bond law uses only Si with three labelled C neighbours.
+- Our U-Net's extra atoms (mostly at contamination edges) cannot be checked against a known answer, so edge-atom counts stay uncertain.
+- The four bias-corrected length measurements spread by ±0.036 Å, more than their individual errors: the projected length is known to about 2%.
 - The CNN does not transfer from synthetic to real images (step 9), so it adds no independent length.
 - MACE's absolute vibration energies are ~30% low in our small-cluster calculation (for C as well as Si); the Si check is therefore made relative to C.
 
@@ -115,6 +125,10 @@ python src/twin_movie.py data . twin_data   # digital twin movie + twin_side_by_
 # run bond.py and image_fit.py on twin_data with a scratch out dir (needs copies of results/baseline.json,
 # blur.json, mace_*.json in <scratch>/results), then copy their bond.json and image_fit.json into results/twin/
 python src/twin_check.py data twin_data results/twin .   # fig16
+python src/atom_finder.py data .        # U-Net atom finder v1 (~7 min)
+python src/atom_finder.py data . --amorphous   # v2 with amorphous contamination (~6 min)
+python src/atom_finder_eval.py data twin_data .  # twin bias, real Si-C, fig19 (~4 min)
+python src/evidence.py .                # fig17 evidence summary + fig18 pipeline
 python src/videos.py data .             # the four MP4s (needs ffmpeg)
 ```
 
