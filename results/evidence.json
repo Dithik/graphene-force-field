@@ -1,0 +1,86 @@
+{
+  "projected_consensus_A": [
+    1.5826020317195093,
+    0.043231199612527124
+  ],
+  "r_eq_consensus_A": [
+    1.7964212175329923,
+    0.038085602459324415
+  ],
+  "rows_projected": [
+    [
+      "provided coordinates (labelling network)",
+      1.5561917344057332,
+      0.007170269912392855
+    ],
+    [
+      "our per-atom fits, twin-corrected",
+      1.6324924467211661,
+      0.023536069987088803
+    ],
+    [
+      "our pixel-level fit (ML), twin-corrected",
+      1.5591219140316284,
+      0.02640103643012534
+    ],
+    [
+      "pixel fit on abTEM test images (truth 1.591)",
+      1.597358713935675,
+      0.0032622825486165554
+    ],
+    [
+      "MACE-MP-0 simulation",
+      1.591,
+      0
+    ]
+  ],
+  "rows_3d": [
+    [
+      "this work (consensus of 3 measurements)",
+      1.7964212175329923,
+      0.038085602459324415
+    ],
+    [
+      "MACE-MP-0",
+      1.804,
+      0
+    ],
+    [
+      "DFT (Nosraty-Alamdary 2017)",
+      1.762,
+      0
+    ],
+    [
+      "Hofer 2018 theory",
+      1.74,
+      0
+    ],
+    [
+      "Hofer 2018 experiment",
+      1.68,
+      0.07
+    ]
+  ],
+  "checks_pct": [
+    [
+      "C\u2013C stiffness in graphene vs DFT Morse",
+      2.748074111786747
+    ],
+    [
+      "Si\u2013C stretch stiffness, bulk SiC vs experiment",
+      2.8682950929924456
+    ],
+    [
+      "C\u2013C stretch stiffness, diamond vs experiment",
+      4.101486318282799
+    ],
+    [
+      "Si vibration vs vibrational EELS (55 meV)",
+      -5.5058340812924715
+    ],
+    [
+      "3D Si\u2013C length vs DFT",
+      1.9535310745171675
+    ]
+  ]
+}
